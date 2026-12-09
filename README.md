@@ -4,7 +4,7 @@ A small service for sending USD to saved recipients. Customers pay the amount pl
 
 Built with **Node.js**, **PostgreSQL** and **Docker**.
 
-[progress](.assets/wire.png)
+[progress](./assets/wire.png)
 
 ## Where I focused and why
 
