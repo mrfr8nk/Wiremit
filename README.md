@@ -15,7 +15,7 @@ Built with **Node.js**, **PostgreSQL** and **Docker**.
 You need Docker with Compose.
 
 ```bash
- docker compose up --build      # then open .env and change PGPASSWORD
+ cp .env.example .env     # then open .env and change PGPASSWORD
 docker compose up --build
 ```
 
