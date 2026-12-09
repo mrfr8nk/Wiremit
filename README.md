@@ -136,4 +136,4 @@ The colleague's code had four bugs:
 - A way to move transfers from `PENDING` to `PAID` or `FAILED` (this would come from a payment provider).
 - Commit a `package-lock.json` and switch the Dockerfile and CI from `npm install` to `npm ci`.
 
->  crafted by Darrell M.
+>  Crafted by Darrell M.
