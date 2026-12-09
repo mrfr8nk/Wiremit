@@ -1,0 +1,12 @@
+{
+  "name": "wiremit-transfers",
+  "version": "1.0.0",
+  "description": "First version of a simple USD transfers service (Wiremit GT practical)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "pg": "^8.13.0" }
+}
