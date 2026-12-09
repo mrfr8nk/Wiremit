@@ -4,6 +4,8 @@ A small service for sending USD to saved recipients. Customers pay the amount pl
 
 Built with **Node.js**, **PostgreSQL** and **Docker**.
 
+[progress](.assets/wire.png)
+
 ## Where I focused and why
 
 > I focused on the **backend**: a clean, validated API and tests that cover the main rules. I chose Node.js with almost no dependencies (only the `pg` database driver) so that all of the code is small enough for me to explain line by line. I also put effort into the **database design**, so that rules like "a recipient must belong to the customer" are enforced by PostgreSQL itself and not only by the API. All five tasks work at a basic level. I did not build a web or mobile screen.
