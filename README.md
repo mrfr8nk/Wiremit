@@ -15,7 +15,7 @@ Built with **Node.js**, **PostgreSQL** and **Docker**.
 You need Docker with Compose.
 
 ```bash
-cp .env.example .env        # then open .env and change PGPASSWORD
+ docker compose up --build      # then open .env and change PGPASSWORD
 docker compose up --build
 ```
 
@@ -25,31 +25,56 @@ To wipe the database and start fresh: `docker compose down -v`, then `docker com
 
 ### Try it
 
+#### Bash (Linux, macOS, or Git Bash)
+
 ```bash
 # health
-curl localhost:3000/health
+curl http://localhost:3000/health
 
 # create a transfer (customer 1 owns recipient 1)
-curl -X POST localhost:3000/transfers -H "Content-Type: application/json" \
+curl -X POST http://localhost:3000/transfers -H "Content-Type: application/json" \
   -d '{"customerId":1,"recipientId":1,"amount":100}'
 
 # invalid: amount too small  -> 400 with a clear message
-curl -X POST localhost:3000/transfers -H "Content-Type: application/json" \
+curl -X POST http://localhost:3000/transfers -H "Content-Type: application/json" \
   -d '{"customerId":1,"recipientId":1,"amount":5}'
 
 # invalid: recipient 3 belongs to customer 2 -> 400
-curl -X POST localhost:3000/transfers -H "Content-Type: application/json" \
+curl -X POST http://localhost:3000/transfers -H "Content-Type: application/json" \
   -d '{"customerId":1,"recipientId":3,"amount":50}'
 
 # get one transfer
-curl localhost:3000/transfers/1
+curl http://localhost:3000/transfers/1
 
 # cancel a PENDING transfer (transfer 3 is pending in the sample data); a second try gives 409
-curl -X PATCH localhost:3000/transfers/3/cancel
+curl -X PATCH http://localhost:3000/transfers/3/cancel
 
 # a customer's transfers, newest first, optional status filter
-curl "localhost:3000/customers/1/transfers"
-curl "localhost:3000/customers/1/transfers?status=PAID"
+curl "http://localhost:3000/customers/1/transfers"
+curl "http://localhost:3000/customers/1/transfers?status=PAID"
+```
+
+#### Windows PowerShell
+
+```powershell
+# health
+Invoke-RestMethod http://localhost:3000/health
+
+# create a transfer (customer 1 owns recipient 1)
+Invoke-RestMethod -Method Post `
+  -Uri "http://localhost:3000/transfers" `
+  -ContentType "application/json" `
+  -Body '{"customerId":1,"recipientId":1,"amount":100}'
+
+# get one transfer
+Invoke-RestMethod http://localhost:3000/transfers/1
+
+# cancel a PENDING transfer (transfer 3 is pending in the sample data)
+Invoke-RestMethod -Method Patch -Uri "http://localhost:3000/transfers/3/cancel"
+
+# a customer's transfers, newest first, optional status filter
+Invoke-RestMethod "http://localhost:3000/customers/1/transfers"
+Invoke-RestMethod "http://localhost:3000/customers/1/transfers?status=PAID"
 ```
 
 ### Run the three SQL queries
